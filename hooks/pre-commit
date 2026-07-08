@@ -1,0 +1,21 @@
+#!/usr/bin/env bash
+#
+# Secret Scanner pre-commit hook.
+# Automatically scans staged changes for exposed secrets before allowing
+# a commit to complete. Blocks the commit if a HIGH/CRITICAL secret is found.
+#
+# Installed via: secret-scan install-hook
+set -euo pipefail
+
+REPO_ROOT="$(git rev-parse --show-toplevel)"
+
+if command -v secret-scan >/dev/null 2>&1; then
+    SCAN_CMD="secret-scan"
+else
+    # Fall back to running the module directly if the package isn't
+    # installed as a console script (e.g. running from a local checkout).
+    SCAN_CMD="python3 -m secret_scanner.cli"
+fi
+
+$SCAN_CMD scan-staged "$REPO_ROOT" --fail-on HIGH
+exit $?

@@ -1,0 +1,6 @@
+# No third-party dependencies are required — the scanner is built entirely
+# on the Python standard library (re, os, subprocess, json, argparse) so it
+# has zero supply-chain surface of its own.
+#
+# Dev/test only:
+pytest>=7.0
